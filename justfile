@@ -1,3 +1,7 @@
+# html-validate needs Node 22 or later (package.json "engines"). When the first node
+# on PATH is older (an nvm default, say), use Homebrew's node instead.
+export PATH := if `node -p "+process.versions.node.split('.')[0] >= 22" 2>/dev/null || echo false` == "true" { env_var("PATH") } else { "/opt/homebrew/bin:" + env_var("PATH") }
+
 # List the recipes
 default:
     @just --list
