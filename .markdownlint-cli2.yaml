@@ -1,0 +1,10 @@
+# One paragraph per line: no line-length limit.
+config:
+  default: true
+  MD013: false
+  # profile/README.md and the templates start with a heading of their own.
+  MD041: false
+globs:
+  - "**/*.md"
+ignores:
+  - node_modules/**

@@ -1,0 +1,282 @@
+/* Daftar's colours: Daylight on light and naz on dark, as the apps' reader
+   has them (daftar-linux web/src/reader.css), with the indigo of the icon's
+   tile for the hero and the buttons. */
+
+:root {
+    color-scheme: light dark;
+    --background: #faf9f5;
+    --panel: #efede6;
+    --text: #2a2a28;
+    --text-muted: #5f5f58;
+    --rule: #d8d5cc;
+    --accent: #a85200;
+    --link: #00707a;
+    --heading: #4b3fb0;
+    --indigo: #5b4fd8;
+    --indigo-soft: #e9e6ff;
+    --on-indigo: #ffffff;
+    --code-background: #efede6;
+    --code-text: #2a2a28;
+    --radius: 18px;
+    --font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Vazirmatn', sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #1c1a33;
+        --panel: #28254a;
+        --text: #f5f5f0;
+        --text-muted: #b8b4d8;
+        --rule: #3d3970;
+        --accent: #ffb040;
+        --link: #60d8ff;
+        --heading: #ffe0a0;
+        --indigo: #8b7cf6;
+        --indigo-soft: #2d2860;
+        --on-indigo: #14122a;
+        --code-background: #14122a;
+        --code-text: #e0ffd8;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--link);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+    top: 0;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    padding: 0.5rem 1rem;
+    background: var(--panel);
+    z-index: 10;
+}
+
+.wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.brand img {
+    border-radius: 8px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--text);
+}
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.5rem;
+    margin: 2rem 0 3rem;
+    padding: 2.5rem;
+    border-radius: calc(var(--radius) * 1.5);
+    background: linear-gradient(135deg, var(--indigo-soft), var(--panel));
+}
+
+.hero img {
+    border-radius: 36px;
+    box-shadow: 0 18px 40px rgb(60 50 160 / 30%);
+}
+
+.hero > div {
+    flex: 1 1 360px;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: var(--heading);
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.7rem;
+    color: var(--heading);
+}
+
+h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.lead {
+    font-size: 1.15rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button.primary {
+    background: var(--indigo);
+    color: var(--on-indigo);
+}
+
+.button.secondary {
+    border: 2px solid var(--indigo);
+    color: var(--text);
+}
+
+section {
+    margin: 0 0 3rem;
+}
+
+.points {
+    padding-left: 1.2rem;
+}
+
+.points li {
+    margin-bottom: 0.4rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card,
+.step {
+    padding: 1.4rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.card p,
+.step p {
+    margin: 0.5rem 0 0;
+}
+
+.kind {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 1.25rem;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+pre {
+    margin: 0.5rem 0 0;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--code-background);
+    color: var(--code-text);
+    line-height: 1.5;
+}
+
+.step pre {
+    border: 1px solid var(--rule);
+}
+
+footer {
+    padding: 2rem 1.25rem 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button {
+        transition: transform 120ms ease;
+    }
+
+    .button:hover {
+        transform: translateY(-1px);
+    }
+}
