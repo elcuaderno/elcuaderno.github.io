@@ -4,13 +4,13 @@
 
 Daftar is a family of native apps for a Markdown vault in a Git repository, on Linux, macOS and Android. This repository is the website of the [elcuaderno](https://github.com/elcuaderno) organisation, served by GitHub Pages at <https://elcuaderno.github.io/>.
 
-## The page
+## The pages
 
-`site/index.html` is one page: what Daftar is, a card for each app, the command line and its MCP server, and the install steps for every platform.
+`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings.
 
 ## How it is built
 
-The site is plain HTML and one stylesheet in `site/`, with no build step, no JavaScript, no external fonts and no trackers. The page carries a Content Security Policy that allows only its own images and stylesheet. The colours are Daftar's own: Daylight on light and naz on dark, as the apps' reader has them, with the indigo of the icon.
+The site is plain HTML, one stylesheet and one small script in `site/`, with no build step, no external fonts and no trackers. The script, `assets/copy.js`, adds a Copy button to each command block; the pages work without it. Each page carries a Content Security Policy that allows only its own images, stylesheet and script. The colours are Daftar's own: Daylight on light and naz on dark, as the apps' reader has them, with the indigo of the icon.
 
 ## Development
 

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="description" content="Daftar: native apps for a Markdown vault in a Git repository, on Linux, macOS and Android, with a command line and an MCP server for agents.">
     <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -15,6 +15,7 @@
     <title>Daftar: your Markdown vault in Git, native everywhere</title>
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/copy.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +25,8 @@
         <ul class="menu">
           <li><a href="#apps">Apps</a></li>
           <li><a href="#cli">Command line</a></li>
-          <li><a href="#install">Install</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="start/index.html">Getting started</a></li>
           <li><a href="https://github.com/elcuaderno">GitHub</a></li>
         </ul>
       </nav>
@@ -36,8 +38,8 @@
           <h1>Your Markdown vault in Git, native everywhere.</h1>
           <p class="lead">Daftar is a family of free, open-source apps for notes kept as Markdown files in a Git repository. It reads Obsidian's syntax, syncs with Git, and needs no server and no account. <em>Daftar</em> is Persian for "notebook", and <em>el cuaderno</em> is the same word in Spanish.</p>
           <div class="actions">
-            <a class="button primary" href="#install">Install</a>
-            <a class="button secondary" href="https://github.com/elcuaderno">Source on GitHub</a>
+            <a class="button primary" href="#download">Download</a>
+            <a class="button secondary" href="start/index.html">Getting started</a>
           </div>
         </div>
       </div>
@@ -77,32 +79,49 @@
 
       <section aria-labelledby="cli">
         <h2 id="cli">The command line and agents</h2>
-        <p><code>daftar-cli</code> reads the same vault with the same rules, on Linux, macOS and Windows. It finds and searches notes, lists and queries tasks, formats and lints Markdown, audits links and embeds, and syncs with Git. It also serves the vault to AI agents over MCP, on stdio or over HTTP, from the container image <code>ghcr.io/elcuaderno/daftar-cli</code>.</p>
+        <p><code>daftar-cli</code> reads the same vault with the same rules, on Linux, macOS and Windows. It finds and searches notes, lists and queries tasks, formats and lints Markdown, audits links and embeds, and syncs with Git. It also serves the vault to AI agents over MCP, on stdio or over HTTP, from the container image <code>ghcr.io/elcuaderno/daftar-cli</code>. <a href="start/index.html#mcp">Getting started</a> shows how to set it up.</p>
       </section>
 
-      <section aria-labelledby="install">
-        <h2 id="install">Install</h2>
+      <section aria-labelledby="download">
+        <h2 id="download">Download</h2>
+        <p>Each app is free. Each button opens the latest release on GitHub. Then read <a href="start/index.html">Getting started</a> to open your vault.</p>
         <div class="steps">
           <div class="step">
-            <h3>macOS</h3>
+            <span class="kind">macOS</span>
+            <h3>Daftar for macOS</h3>
+            <p>For Apple silicon, on macOS 15 or later. Install it with Homebrew:</p>
             <pre><code>brew tap elcuaderno/tap
 brew trust elcuaderno/tap
-brew install --cask daftar</code></pre>
+brew install --cask elcuaderno/tap/daftar</code></pre>
+            <p>Homebrew installs a cask from another tap only after you trust the tap. The app is not notarized, so the cask removes the quarantine and the app opens.</p>
+            <a class="button primary" href="https://github.com/elcuaderno/daftar-mac/releases/latest">Download for macOS</a>
           </div>
           <div class="step">
-            <h3>Linux</h3>
-            <p>On Arch, from the AUR:</p>
+            <span class="kind">Linux</span>
+            <h3>Daftar for Linux</h3>
+            <p>On Arch, from the AUR. <code>daftar-bin</code> has the app and the command line (x86_64):</p>
             <pre><code>yay -S daftar-bin</code></pre>
-            <p>Elsewhere, the archive from a <a href="https://github.com/elcuaderno/daftar-linux/releases">release</a>.</p>
+            <p>Elsewhere, take the x86_64 archive. It holds <code>daftar</code>, <code>daftar-cli</code>, the desktop entry and the icon. The app needs GTK 4, libadwaita 1.7 or later, WebKitGTK 6.0, GtkSourceView 5 and VTE.</p>
+            <a class="button primary" href="https://github.com/elcuaderno/daftar-linux/releases/latest">Download for Linux</a>
           </div>
           <div class="step">
-            <h3>Android</h3>
-            <p>The signed APK from a <a href="https://github.com/elcuaderno/daftar-android/releases">release</a>. An F-Droid listing is on its way.</p>
+            <span class="kind">Android</span>
+            <h3>Daftar for Android</h3>
+            <p>For Android 10 or later. Take the signed APK from the release. Its SHA-256 is beside it.</p>
+            <p>Or let <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> follow the releases. Add an app with this address:</p>
+            <pre><code>https://github.com/elcuaderno/daftar-android</code></pre>
+            <a class="button primary" href="https://github.com/elcuaderno/daftar-android/releases/latest">Download the APK</a>
           </div>
           <div class="step">
-            <h3>Command line</h3>
+            <span class="kind">Linux, macOS, Windows</span>
+            <h3>daftar-cli</h3>
+            <p>The command line and the MCP server. With Homebrew, on macOS or Linux:</p>
             <pre><code>brew install elcuaderno/tap/daftar-cli</code></pre>
-            <p>Or <code>yay -S daftar-cli-bin</code> on Arch, or the binary for your platform from a <a href="https://github.com/elcuaderno/daftar-linux/releases">release</a>.</p>
+            <p>On Arch, the command line alone (x86_64, aarch64):</p>
+            <pre><code>yay -S daftar-cli-bin</code></pre>
+            <p>Each release has a binary for Linux (x86_64, arm64), macOS (Apple silicon, Intel) and Windows (x86_64), and a <code>SHA256SUMS</code> file. For a server, the container image:</p>
+            <pre><code>docker pull ghcr.io/elcuaderno/daftar-cli</code></pre>
+            <a class="button primary" href="https://github.com/elcuaderno/daftar-linux/releases/latest">Download daftar-cli</a>
           </div>
         </div>
       </section>

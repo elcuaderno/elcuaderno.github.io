@@ -4,7 +4,9 @@ The website of the elcuaderno organisation, the home of Daftar, on GitHub Pages.
 
 ## Rules
 
-- **Plain and static.** HTML and `site/assets/site.css` only: no framework, no build step, no JavaScript, no external fonts, images or trackers. The CSP `<meta>` allows `'self'` images and styles only; loosen it only with a reason.
+- **Plain and static.** HTML, `site/assets/site.css` and one small script, `site/assets/copy.js` (the Copy button on each command block; the pages work without it): no framework, no build step, no external fonts, images or trackers. The CSP `<meta>` allows `'self'` images, styles and scripts only; loosen it only with a reason.
+- **Two pages.** `site/index.html` (the home page, with Download) and `site/start/index.html` (Getting started). Link between them as `index.html`, not a bare folder, so lychee checks the fragments.
+- **Download links go to `releases/latest`**, never a fixed version.
 - **The colours are Daftar's** (Daylight and naz in `web/src/reader.css` of daftar-linux), with the indigo of the icon; keep text at 4.5:1 contrast in both themes.
 - **The icon is the brand's** (`brand/` in elcuaderno/.github); `site/assets/icon.png` and `site/favicon.png` are cut from it.
 - **A new repository in the organisation gets a card or a line in `index.html`** and a row in the README's table, linked as `https://github.com/elcuaderno/<name>`.

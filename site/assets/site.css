@@ -166,6 +166,10 @@ h3 {
     font-size: 1.15rem;
 }
 
+section > h3 {
+    margin-top: 1.5rem;
+}
+
 .lead {
     font-size: 1.15rem;
 }
@@ -262,6 +266,73 @@ pre {
 
 .step pre {
     border: 1px solid var(--rule);
+}
+
+.step > .button {
+    margin-top: 1rem;
+}
+
+.step .kind + h3 {
+    margin-top: 0.6rem;
+}
+
+/* The command blocks, with the Copy button that assets/copy.js adds. */
+.command {
+    position: relative;
+}
+
+.command pre {
+    padding-right: 5rem;
+}
+
+.copy {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copy:hover {
+    color: var(--text);
+    border-color: var(--indigo);
+}
+
+.intro {
+    margin: 2rem 0 3rem;
+    padding: 2.5rem;
+    border-radius: calc(var(--radius) * 1.5);
+    background: linear-gradient(135deg, var(--indigo-soft), var(--panel));
+}
+
+.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 500;
+}
+
+.menu a[aria-current='page'] {
+    color: var(--text);
+}
+
+kbd {
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
 }
 
 footer {

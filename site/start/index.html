@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Getting started with Daftar: open a Markdown vault in Git, keep Obsidian's syntax, sync, check the notes with daftar-cli, and serve them to agents over MCP.">
+    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1a33" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="Getting started with Daftar">
+    <meta property="og:description" content="Open a Markdown vault in Git, sync it, check it with daftar-cli, and serve it to agents over MCP.">
+    <meta property="og:image" content="https://elcuaderno.github.io/assets/social-preview.png">
+    <meta property="og:url" content="https://elcuaderno.github.io/start/">
+    <title>Getting started with Daftar</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/copy.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <nav class="top" aria-label="Main">
+        <a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="32" height="32">Daftar</a>
+        <ul class="menu">
+          <li><a href="../index.html#apps">Apps</a></li>
+          <li><a href="../index.html#cli">Command line</a></li>
+          <li><a href="../index.html#download">Download</a></li>
+          <li><a href="index.html" aria-current="page">Getting started</a></li>
+          <li><a href="https://github.com/elcuaderno">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <div class="intro">
+        <h1>Getting started</h1>
+        <p class="lead">Daftar opens a folder of Markdown notes that is a Git repository. This page shows how to open one, what Daftar reads in it, how it syncs, and what <code>daftar-cli</code> does with it.</p>
+        <nav aria-label="On this page">
+          <ul class="toc">
+            <li><a href="#vault">Open a vault</a></li>
+            <li><a href="#syntax">Obsidian's syntax</a></li>
+            <li><a href="#sync">Sync</a></li>
+            <li><a href="#cli">Check and format</a></li>
+            <li><a href="#mcp">Agents and MCP</a></li>
+            <li><a href="#settings">Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <section aria-labelledby="vault">
+        <h2 id="vault">Open a vault</h2>
+        <p>A vault is a Git repository of Markdown files. An Obsidian vault in Git is one already. There is no server and no account of ours: you keep the repository on a host you choose.</p>
+
+        <h3>On Linux and macOS</h3>
+        <p>Clone the repository, then open its folder in the app.</p>
+        <pre><code>git clone git@github.com:you/notes.git ~/notes</code></pre>
+        <ul class="points">
+          <li><strong>Open Vault…</strong> adds a folder to the app's list: <kbd>Ctrl+Shift+O</kbd> on Linux, <kbd>⇧⌘O</kbd> on the Mac.</li>
+          <li><strong>Switch Vault</strong> changes to another vault in the list with no restart. Each vault keeps its own tabs.</li>
+          <li>The apps run your system <code>git</code>, so your git config, credential helper and SSH keys apply.</li>
+        </ul>
+
+        <h3>On Android</h3>
+        <p>The phone reads the vault straight from GitHub. In Settings, add the repository by its owner, its name and its branch. Then choose how it syncs:</p>
+        <ul class="points">
+          <li><strong>REST with a token</strong> (the default). Make a <a href="https://github.com/settings/personal-access-tokens/new">fine-grained personal access token</a> for the vault's repository alone, with <em>Contents: Read-only</em>. Give it <em>Contents: Read and write</em> only if you want to tick, add and postpone tasks from the phone. This route fetches the Markdown alone.</li>
+          <li><strong>Git over SSH.</strong> The phone makes a key, and you add its public line to the repository as a deploy key. Nothing expires, but the clone holds every attachment too.</li>
+        </ul>
+        <p>The phone is a reader first. It writes only what is worse to postpone: a tick, a new task, a postponed task and a quick thought.</p>
+      </section>
+
+      <section aria-labelledby="syntax">
+        <h2 id="syntax">Obsidian's syntax</h2>
+        <p>Daftar reads the Markdown that Obsidian writes, and writes it back the same way. The same folder still opens in Obsidian, in a text editor or on GitHub.</p>
+        <ul class="points">
+          <li><strong>Links:</strong> <code>[[wikilinks]]</code> with aliases, headings and blocks, and <code>![[embeds]]</code> of notes, pictures, videos and sounds.</li>
+          <li><strong>Blocks:</strong> callouts, <code>==highlights==</code>, tags, footnotes, math, Mermaid diagrams and code in colour.</li>
+          <li><strong>Properties:</strong> the YAML front matter, shown as a form.</li>
+          <li><strong>Tasks:</strong> the Tasks plugin's emoji dates, priorities, repeating tasks and <code>tasks</code> query blocks, with the vault's own statuses.</li>
+          <li><strong>Bases and canvases:</strong> <code>.base</code> views, and <code>.canvas</code> boards to read.</li>
+          <li><strong>Right to left:</strong> each paragraph takes its own direction, so Persian and Arabic need no plugin.</li>
+        </ul>
+        <p>Daftar reads some settings from <code>.obsidian/</code>: the attachment folder, the excluded files, the daily notes, the templates, the property types, the task statuses and the bookmarks. Each has a home of Daftar's own in <code>.daftar.toml</code> and <code>.daftar/</code>, which wins when both are there. To move them over:</p>
+        <pre><code>daftar-cli migrate-obsidian --dry-run</code></pre>
+      </section>
+
+      <section aria-labelledby="sync">
+        <h2 id="sync">Sync</h2>
+        <p>A sync commits your changes, pulls with a rebase, and pushes.</p>
+        <ul class="points">
+          <li><strong>Linux:</strong> the Git button in the sidebar, or <kbd>Ctrl+Alt+S</kbd>. The app pulls at launch, and syncs every <code>git.sync_interval</code> minutes when you set it.</li>
+          <li><strong>macOS:</strong> File › Sync Now, or <kbd>⌥⌘S</kbd>. The app pulls when it starts. Automatic sync is a setting, off at first.</li>
+          <li><strong>Android:</strong> the first sync takes the vault's Markdown. After that, each sync asks only whether the branch moved, and takes only what changed.</li>
+          <li><strong>The command line:</strong> <code>daftar-cli sync</code>, with obsidian-git's commit message.</li>
+        </ul>
+        <p>When a pull stops on a conflict, the desktop apps keep the rebase open and show the conflicted files. For each conflict, choose Keep Remote, Keep Mine or Keep Both, then Finish Sync. Abort Sync puts your commits back as they were before the pull.</p>
+        <p>A clone that should only read, on a work laptop or a server, can be read-only. Daftar then only pulls, and writes no file:</p>
+        <pre><code>git config --local daftar.readonly true</code></pre>
+      </section>
+
+      <section aria-labelledby="cli">
+        <h2 id="cli">Check and format with daftar-cli</h2>
+        <p><code>daftar-cli</code> finds the vault as <code>git</code> finds a repository: from the folder it runs in, up to the nearest folder with <code>.daftar.toml</code>, <code>.daftar/</code> or <code>.obsidian/</code>. Elsewhere, give it <code>--vault</code> or <code>$DAFTAR_VAULT</code>.</p>
+        <p>Three commands keep the notes clean, with no Node.js. Each exits non-zero when it finds a problem, so each fits a pre-commit hook or CI. <code>check</code> fails on an error, and with <code>--strict</code> on a warning too.</p>
+        <pre><code>daftar-cli check
+daftar-cli fmt --check --diff
+daftar-cli lint</code></pre>
+        <ul class="points">
+          <li><strong><code>check</code></strong> finds what renders wrong or links nowhere: an embed of a missing file, a broken callout, a task date that is not a day, a link to a note or heading that is not there, and a picture no note shows. <code>--urls</code> also asks each web address whether it is still there.</li>
+          <li><strong><code>fmt</code></strong> formats the notes as Prettier formats Markdown, and reads the vault's <code>.prettierrc</code>. Without <code>--check</code> it writes the changes.</li>
+          <li><strong><code>lint</code></strong> applies markdownlint's rules and reads the vault's <code>.markdownlint.jsonc</code>. <code>--fix</code> mends what it can.</li>
+        </ul>
+        <p>With <code>--json</code>, each finding is one line of JSON, for a program or an editor. <code>daftar-cli lsp</code> serves the same checks as a language server, for Neovim and Helix.</p>
+      </section>
+
+      <section aria-labelledby="mcp">
+        <h2 id="mcp">Agents and MCP</h2>
+        <p><code>daftar-cli mcp</code> serves the vault to AI agents over the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Its tools search and read notes, list and query tasks, and read the history from Git. Other tools write as the apps do: they tick a task, capture a thought, or append to a note. Each write reads the file again and refuses when the line moved. <code>--read-only</code> leaves the writing tools out.</p>
+        <p>To add it to Claude Code:</p>
+        <pre><code>claude mcp add --scope user daftar -- daftar-cli mcp --vault ~/notes</code></pre>
+        <p>For agents on other computers, <code>mcp --http</code> serves the same tools over HTTP. Every request needs the bearer token in <code>$DAFTAR_MCP_TOKEN</code>, and an address that is not loopback does not start without one unless you give <code>--no-token</code>. The container image has <code>git</code> and <code>ssh</code>, pulls the vault while it serves, and serves <code>/vault</code> on port 8080:</p>
+        <pre><code>docker run -d -p 8080:8080 -e DAFTAR_MCP_TOKEN=… -v ./notes:/vault ghcr.io/elcuaderno/daftar-cli mcp --http 0.0.0.0:8080 --read-only --pull-every 300</code></pre>
+        <p>The <a href="https://github.com/elcuaderno/daftar-linux/blob/main/docs/specs/mcp-http.md">spec</a> has the details.</p>
+      </section>
+
+      <section aria-labelledby="settings">
+        <h2 id="settings">Settings</h2>
+        <p>Each computer keeps its settings in <code>~/.config/daftar/config.toml</code>. The app makes it on the first start, with a comment on each setting. Linux and the Mac read the same file, so one copy in your dotfiles serves both.</p>
+        <p>The vault can carry settings too, in a committed <code>.daftar.toml</code> at its root, and its value wins. A new device is then set up by its first pull. A vault sets only what is safe: it never names a program to run.</p>
+        <pre><code>daftar-cli config</code></pre>
+        <p>This prints every setting, its value, and where the value came from. The <a href="https://github.com/elcuaderno/daftar-linux/tree/main/docs/specs">specs</a> hold every rule the apps share.</p>
+      </section>
+
+      <p><a class="button primary" href="../index.html#download">Download Daftar</a></p>
+    </main>
+    <footer class="wrap">
+      <p>Daftar is free software under the GPL-3.0. <a href="https://github.com/elcuaderno">elcuaderno on GitHub</a> · <a href="https://github.com/elcuaderno/.github/blob/main/SECURITY.md">Security</a></p>
+    </footer>
+  </body>
+</html>
