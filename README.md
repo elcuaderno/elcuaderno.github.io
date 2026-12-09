@@ -6,7 +6,7 @@ Daftar is a family of native apps for a Markdown vault in a Git repository, on L
 
 ## The pages
 
-`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings.
+`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings. `site/privacy/index.html` is the privacy policy of every app, which Google Play links to.
 
 ## How it is built
 
