@@ -66,7 +66,7 @@
           <li><strong>REST with a token</strong> (the default). Make a <a href="https://github.com/settings/personal-access-tokens/new">fine-grained personal access token</a> for the vault's repository alone, with <em>Contents: Read-only</em>. Give it <em>Contents: Read and write</em> only if you want to tick, add and postpone tasks from the phone. This route fetches the Markdown alone.</li>
           <li><strong>Git over SSH.</strong> The phone makes a key, and you add its public line to the repository as a deploy key. Nothing expires, but the clone holds every attachment too.</li>
         </ul>
-        <p>The phone is a reader first. It writes only what is worse to postpone: a tick, a new task, a postponed task and a quick thought.</p>
+        <p>With a read-only token the phone only reads. With write access it edits notes, ticks, adds and postpones tasks, and captures a thought, and each change is a commit.</p>
       </section>
 
       <section aria-labelledby="syntax">

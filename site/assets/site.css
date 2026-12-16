@@ -243,6 +243,51 @@ section {
     font-weight: 600;
 }
 
+/* What Daftar does, a short card each. */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.features li {
+    padding: 1.1rem 1.25rem;
+    border-top: 3px solid var(--indigo);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.features h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.features p {
+    margin: 0.4rem 0 0;
+    color: var(--text-muted);
+}
+
+/* Three facts under the hero's buttons. */
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.facts li::before {
+    content: '✓ ';
+    color: var(--indigo);
+    font-weight: 700;
+}
+
 .steps {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
@@ -276,19 +321,34 @@ pre {
     margin-top: 0.6rem;
 }
 
-/* The command blocks, with the Copy button that assets/copy.js adds. */
+/* The command blocks, with the Copy button that assets/copy.js adds: the
+   button stands beside the text, which scrolls on its own, so a long command
+   never runs under it. */
 .command {
-    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    border-radius: 10px;
+    background: var(--code-background);
 }
 
-.command pre {
-    padding-right: 5rem;
+.step .command {
+    border: 1px solid var(--rule);
+}
+
+.command pre,
+.step .command pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    background: none;
 }
 
 .copy {
-    position: absolute;
-    top: 0.45rem;
-    right: 0.45rem;
+    flex: none;
+    margin: 0.45rem 0.45rem 0 0;
     padding: 0.2rem 0.7rem;
     border: 1px solid var(--rule);
     border-radius: 999px;

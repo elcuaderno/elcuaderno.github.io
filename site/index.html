@@ -41,17 +41,42 @@
             <a class="button primary" href="#download">Download</a>
             <a class="button secondary" href="start/index.html">Getting started</a>
           </div>
+          <ul class="facts" aria-label="At a glance">
+            <li>Linux, macOS and Android</li>
+            <li>Free software, GPL-3.0</li>
+            <li>No account, no server</li>
+          </ul>
         </div>
       </div>
 
       <section aria-labelledby="how">
         <h2 id="how">How it works</h2>
         <p>Your notes are plain Markdown files in a Git repository that you own. Each app clones the repository, shows the notes, and commits and pushes what you change. There is no cloud of ours in between and no format of ours to lock you in: the same folder opens in Obsidian, in a text editor, or on GitHub.</p>
-        <ul class="points">
-          <li><strong>Obsidian's Markdown.</strong> Wikilinks, embeds, callouts, highlights, footnotes, math, Mermaid diagrams, Bases and canvases.</li>
-          <li><strong>Tasks.</strong> The Tasks plugin's emoji dates, queries, repeating tasks, a board, epics and waiting lists.</li>
-          <li><strong>Right to left.</strong> Each paragraph takes its own direction, so Persian and Arabic read right to left with no plugin.</li>
-          <li><strong>Safe writes.</strong> A write changes only its own lines, and refuses when the file changed on disk.</li>
+        <ul class="features">
+          <li>
+            <h3>Obsidian's Markdown</h3>
+            <p>Wikilinks, embeds, callouts, highlights, footnotes, math, Mermaid diagrams, Bases and canvases, drawn as Obsidian draws them.</p>
+          </li>
+          <li>
+            <h3>Tasks and planning</h3>
+            <p>The Tasks plugin's emoji dates and queries, repeating tasks, Today and Upcoming, a board, epics, waiting lists and areas of your life.</p>
+          </li>
+          <li>
+            <h3>Git is the sync</h3>
+            <p>Each app pulls, commits and pushes by itself. Your history is ordinary Git history, and a clone can be made read-only.</p>
+          </li>
+          <li>
+            <h3>Right to left</h3>
+            <p>Each paragraph takes its own direction, so Persian and Arabic read right to left with no plugin. Tasks can repeat by the Jalali calendar.</p>
+          </li>
+          <li>
+            <h3>Made for the keyboard</h3>
+            <p>A reading cursor, link hints, a command palette and quick open on every desktop, and an optional Neovim mode on the Mac.</p>
+          </li>
+          <li>
+            <h3>Safe writes</h3>
+            <p>A write changes only its own lines, refuses when the file changed on disk, and can be taken back with Undo.</p>
+          </li>
         </ul>
       </section>
 
@@ -61,17 +86,17 @@
           <li class="card">
             <span class="kind">Linux</span>
             <h3><a href="https://github.com/elcuaderno/daftar-linux">daftar-linux</a></h3>
-            <p>A native app in Rust with GTK 4 and libadwaita, made for tiling Wayland desktops: a reader, an editor, tasks, search and Git sync.</p>
+            <p>A native app in Rust with GTK 4 and libadwaita, made for tiling Wayland desktops as much as for GNOME: the reader, an editor, tasks and planning, search and Git sync.</p>
           </li>
           <li class="card">
             <span class="kind">macOS</span>
             <h3><a href="https://github.com/elcuaderno/daftar-mac">daftar-mac</a></h3>
-            <p>A native Mac app in Swift: the reader with a reading cursor and link hints, an editor that styles as you type, and an optional Neovim mode with your own config.</p>
+            <p>A native Mac app in Swift and SwiftUI: the reader with a reading cursor and link hints, an editor that styles as you type, quick capture from the menu bar, and an optional Neovim mode with your own config.</p>
           </li>
           <li class="card">
             <span class="kind">Android</span>
             <h3><a href="https://github.com/elcuaderno/daftar-android">daftar-android</a></h3>
-            <p>A reader first, in Kotlin and Jetpack Compose: offline, with incremental sync over SSH or HTTPS, and quick writes for ticking, adding and postponing tasks.</p>
+            <p>Your vault in your pocket, in Kotlin and Jetpack Compose: offline, with incremental sync over SSH or HTTPS, an editor, tasks with a board, home screen widgets and quick capture.</p>
           </li>
         </ul>
         <p>The apps share no code but share their rules. Each rule is written once as a <a href="https://github.com/elcuaderno/daftar-linux/tree/main/docs/specs">spec</a>, and each app tests it by the spec's names.</p>
@@ -89,7 +114,7 @@
           <div class="step">
             <span class="kind">macOS</span>
             <h3>Daftar for macOS</h3>
-            <p>For Apple silicon, on macOS 15 or later. Install it with Homebrew:</p>
+            <p>For Apple silicon, on macOS 26 or later. Install it with Homebrew:</p>
             <pre><code>brew tap elcuaderno/tap
 brew trust elcuaderno/tap
 brew install --cask elcuaderno/tap/daftar</code></pre>
@@ -107,7 +132,7 @@ brew install --cask elcuaderno/tap/daftar</code></pre>
           <div class="step">
             <span class="kind">Android</span>
             <h3>Daftar for Android</h3>
-            <p>For Android 10 or later. Take the signed APK from the release. Its SHA-256 is beside it.</p>
+            <p>For Android 10 or later. Take the signed APK from the release; its certificate's SHA-256 is in the release notes. Listings on Google Play and F-Droid are in preparation.</p>
             <p>Or let <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> follow the releases. Add an app with this address:</p>
             <pre><code>https://github.com/elcuaderno/daftar-android</code></pre>
             <a class="button primary" href="https://github.com/elcuaderno/daftar-android/releases/latest">Download the APK</a>
