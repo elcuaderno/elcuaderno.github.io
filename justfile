@@ -15,7 +15,7 @@ lint: install test
     pnpm exec biome ci --error-on-warnings .
     pnpm exec html-validate site
 
-# Test the Copy buttons, the metadata, the 404 page and the weight of the pictures
+# Test the Copy buttons, the metadata, the 404 page, the contrast of the colours, the font and the weight of the pictures
 test:
     node --test
 

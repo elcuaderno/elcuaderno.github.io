@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="description" content="Getting started with Daftar: open a Markdown vault in Git, keep Obsidian's syntax, sync, check the notes with daftar-cli, and serve them to agents over MCP.">
     <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1c1a33" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#2f2f2d" media="(prefers-color-scheme: dark)">
     <meta property="og:title" content="Getting started with Daftar">
     <meta property="og:description" content="Open a Markdown vault in Git, sync it, check it with daftar-cli, and serve it to agents over MCP.">
     <meta property="og:image" content="https://elcuaderno.github.io/assets/social-preview.png">
@@ -21,6 +21,7 @@
     <title>Getting started with Daftar</title>
     <link rel="canonical" href="https://elcuaderno.github.io/start/">
     <link rel="icon" href="../favicon.png" type="image/png">
+    <link rel="preload" href="../assets/fonts/literata-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/site.css">
     <script src="../assets/copy.js" defer></script>
   </head>
@@ -140,7 +141,7 @@ docker run -d -p 127.0.0.1:8080:8080 -e DAFTAR_MCP_TOKEN -v ./notes:/vault ghcr.
         <p>This prints every setting, its value, and where the value came from. The <a href="https://github.com/elcuaderno/daftar-linux/tree/main/docs/specs">specs</a> hold every rule the apps share.</p>
       </section>
 
-      <p><a class="button primary" href="../index.html#download">Download Daftar</a></p>
+      <p class="closing"><a class="button primary" href="../index.html#download">Download Daftar</a></p>
     </main>
     <footer class="wrap">
       <p>Daftar is free software under the GPL-3.0. <a href="https://github.com/elcuaderno">elcuaderno on GitHub</a> · <a href="https://github.com/elcuaderno/.github/blob/main/SECURITY.md">Security</a> · <a href="../privacy/index.html">Privacy</a></p>
