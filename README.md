@@ -6,11 +6,11 @@ Daftar is a family of native apps for a Markdown vault in a Git repository, on L
 
 ## The pages
 
-`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings. `site/privacy/index.html` is the privacy policy of every app, which Google Play links to. `site/404.html` is what GitHub Pages shows for an address with no page.
+`site/index.html` is the home page: what Daftar is, an entry for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings. `site/privacy/index.html` is the privacy policy of every app, which Google Play links to. `site/404.html` is what GitHub Pages shows for an address with no page.
 
 ## How it is built
 
-The site is plain HTML, one stylesheet and one small script in `site/`, with no build step, no external fonts and no trackers. The script, `assets/copy.js`, adds a Copy button to each command block; the pages work without it. Each page carries a Content Security Policy that allows only its own images, stylesheet and script. The colours are Daftar's own: Daylight on light and naz on dark, as the apps' reader has them, with the indigo of the icon.
+The site is plain HTML, one stylesheet and one small script in `site/`, with no build step, no request to any other host and no trackers. The script, `assets/copy.js`, adds a Copy button to each command block; the pages work without it. Each page carries a Content Security Policy that allows only its own images, font, stylesheet and script. The colours are Daftar's own, as the apps' reader has them: Daylight on light, and the soft naz on dark. The headings are in [Literata](https://github.com/googlefonts/literata), as in the apps, from a small Latin subset in `site/assets/fonts/` under the SIL Open Font License 1.1 (`OFL.txt` beside it).
 
 ## Development
 
@@ -38,4 +38,4 @@ CI runs the same checks and lints the Markdown and the workflows. Every push to 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The font in `site/assets/fonts/` is under the [SIL Open Font License 1.1](site/assets/fonts/OFL.txt).

@@ -1,42 +1,47 @@
-/* Daftar's colours: Daylight on light and naz on dark, as the apps' reader
-   has them (daftar-linux web/src/reader.css), with the indigo of the icon's
-   tile for the hero and the buttons. */
+/* Daftar's colours: Daylight on light and «naz, soft» on dark, as the apps'
+   reader has them (daftar-mac web/src/reader.css). The page is set as a
+   notebook page: paper, ink, hairlines, and one accent. The violet of the
+   icon stays in the icon. */
+
+/* Literata at weight 600 and optical size 28, Latin only; its licence is
+   fonts/OFL.txt. `optional`: a font that comes late waits for the next page,
+   so the text never moves. */
+@font-face {
+    font-family: 'Literata';
+    font-style: normal;
+    font-weight: 600;
+    font-display: optional;
+    src: url('fonts/literata-600.woff2') format('woff2');
+}
 
 :root {
     color-scheme: light dark;
     --background: #faf9f5;
     --panel: #efede6;
     --text: #2a2a28;
-    --text-muted: #5f5f58;
+    --text-muted: #6a6a62;
     --rule: #d8d5cc;
     --accent: #a85200;
-    --link: #00707a;
-    --heading: #4b3fb0;
-    --indigo: #5b4fd8;
-    --indigo-soft: #e9e6ff;
-    --on-indigo: #ffffff;
+    --link: #0070a0;
     --code-background: #efede6;
-    --code-text: #2a2a28;
-    --radius: 18px;
-    --font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Vazirmatn', sans-serif;
+    --radius: 10px;
+    --margin-column: 13rem;
+    --margin-gap: 2.5rem;
+    --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-heading: 'Literata', Georgia, serif;
     --font-mono: ui-monospace, 'SF Mono', Menlo, 'JetBrains Mono', monospace;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #1c1a33;
-        --panel: #28254a;
-        --text: #f5f5f0;
-        --text-muted: #b8b4d8;
-        --rule: #3d3970;
-        --accent: #ffb040;
-        --link: #60d8ff;
-        --heading: #ffe0a0;
-        --indigo: #8b7cf6;
-        --indigo-soft: #2d2860;
-        --on-indigo: #14122a;
-        --code-background: #14122a;
-        --code-text: #e0ffd8;
+        --background: #2f2f2d;
+        --panel: #383835;
+        --text: #e2e2dd;
+        --text-muted: #a8a8a0;
+        --rule: #474744;
+        --accent: #e9b87d;
+        --link: #7dd5f4;
+        --code-background: #272725;
     }
 }
 
@@ -56,6 +61,8 @@ body {
 
 a {
     color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 a:hover {
@@ -92,7 +99,7 @@ a:hover {
 }
 
 .wrap {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 1.25rem;
 }
@@ -102,7 +109,7 @@ a:hover {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem 1.5rem;
     padding: 1.25rem 0;
 }
 
@@ -111,8 +118,9 @@ a:hover {
     align-items: center;
     gap: 0.6rem;
     color: var(--text);
-    font-weight: 700;
-    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.25rem;
     text-decoration: none;
 }
 
@@ -123,96 +131,61 @@ a:hover {
 .menu {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: 0.95rem;
 }
 
 .menu a {
     color: var(--text-muted);
     text-decoration: none;
-    font-weight: 500;
 }
 
-.menu a:hover {
+.menu a:hover,
+.menu a[aria-current='page'] {
     color: var(--text);
+    text-decoration: underline;
 }
 
-.hero {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2.5rem;
-    margin: 2rem 0 3rem;
-    padding: clamp(1.25rem, 5vw, 2.5rem);
-    border-radius: calc(var(--radius) * 1.5);
-    background: linear-gradient(135deg, var(--indigo-soft), var(--panel));
-}
-
-.hero img {
-    border-radius: 36px;
-    box-shadow: 0 18px 40px rgb(60 50 160 / 30%);
-}
-
-.hero > div {
-    flex: 1 1 360px;
-    min-width: 0;
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
 h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.15;
-    color: var(--heading);
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--accent);
 }
 
 h2 {
     margin: 0 0 1rem;
-    font-size: 1.7rem;
-    color: var(--heading);
+    font-size: 1.5rem;
 }
 
 h3 {
-    margin: 0.25rem 0 0.5rem;
-    font-size: 1.15rem;
+    margin: 2rem 0 0.5rem;
+    font-size: 1.2rem;
 }
 
-section > h3 {
-    margin-top: 1.5rem;
+p,
+.points {
+    max-width: 44rem;
 }
 
-.lead {
-    font-size: 1.15rem;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-.button {
-    display: inline-block;
-    padding: 0.7rem 1.4rem;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.button.primary {
-    background: var(--indigo);
-    color: var(--on-indigo);
-}
-
-.button.secondary {
-    border: 2px solid var(--indigo);
-    color: var(--text);
-}
-
-section {
-    margin: 0 0 3rem;
+footer p {
+    max-width: none;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
 }
 
 .points {
@@ -223,203 +196,291 @@ section {
     margin-bottom: 0.4rem;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 1.25rem;
-    margin: 0 0 1.25rem;
-    padding: 0;
-    list-style: none;
+h2 + p,
+h2 + .points {
+    margin-top: 0;
 }
 
-.card,
-.step {
-    padding: 1.4rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--panel);
+/* The head of a page: the title, a paragraph, and on the home page the panda. */
+.intro {
+    margin: 2rem 0 3.5rem;
 }
 
-.card p,
-.step p {
-    margin: 0.5rem 0 0;
+.intro > img {
+    display: block;
+    margin-bottom: 1.5rem;
+    border-radius: 32px;
 }
 
-.kind {
+.lead {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.button {
     display: inline-block;
-    padding: 0.15rem 0.7rem;
-    border-radius: 999px;
-    background: var(--indigo-soft);
-    color: var(--heading);
-    font-size: 0.8rem;
+    padding: 0.55rem 1.2rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
     font-weight: 600;
+    text-decoration: none;
 }
 
-/* What Daftar does, a short card each. */
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 1rem;
+.button.primary {
+    background: var(--accent);
+    color: var(--background);
+}
+
+.button.secondary {
+    color: var(--accent);
+}
+
+.button:hover {
+    text-decoration: underline;
+}
+
+/* Three facts under the buttons, and the contents of a page. */
+.facts,
+.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
     margin: 1.5rem 0 0;
     padding: 0;
     list-style: none;
 }
 
-.features li {
-    padding: 1.1rem 1.25rem;
-    border-top: 3px solid var(--indigo);
-    border-radius: 12px;
-    background: var(--panel);
-}
-
-.features h3 {
-    margin: 0;
-    font-size: 1.05rem;
-}
-
-.features p {
-    margin: 0.4rem 0 0;
-    color: var(--text-muted);
-}
-
-/* Three facts under the hero's buttons. */
 .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    margin: 1.25rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+section {
+    display: flow-root;
+    padding: 2.25rem 0 2.75rem;
+    border-top: 1px solid var(--rule);
+}
+
+/* A list of titled paragraphs, with a hairline between them: the apps, and in
+   pairs what Daftar does. */
+.entries {
+    margin: 1.75rem 0;
     padding: 0;
     list-style: none;
-    color: var(--text-muted);
-    font-size: 0.9rem;
 }
 
-.facts li::before {
-    content: '✓ ';
-    color: var(--indigo);
-    font-weight: 700;
+.entries li {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
 }
 
-.steps {
+.entries h3 {
+    margin: 0;
+}
+
+.entries p {
+    margin: 0.4rem 0 0;
+}
+
+h2 + .entries {
+    margin-top: 0;
+}
+
+h2 + .entries > li:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    column-gap: 2.5rem;
+    margin-bottom: 0;
+}
+
+/* A picture of an app: the large one under the head of the home page, and one
+   in the entry of each app. The width and height on the <img> hold its place. */
+.shot {
+    margin: 1.5rem 0 0;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+
+.shot.large {
+    margin: 0 0 3.5rem;
+}
+
+.shot.phone {
+    max-width: 17rem;
+}
+
+/* Two phone pictures stand side by side, on a phone too. */
+.shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 17rem));
+    gap: 1.25rem;
+}
+
+/* The downloads, the one place with cards: each is a thing to take. */
+.cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+
+.card h3 {
+    margin: 0;
+}
+
+.card p {
+    margin: 0.75rem 0 0;
+}
+
+/* The buttons of one row stand on one line. */
+.card > .button {
+    margin-top: auto;
+}
+
+.card > :nth-last-child(2) {
+    margin-bottom: 1.4rem;
 }
 
 code {
     font-family: var(--font-mono);
-    font-size: 0.9em;
+    font-size: 0.875em;
 }
 
+/* A command wraps, so it is always readable in full; Copy, or a selection,
+   takes it as it was written. Where the browser can, the lines that go on are
+   indented. */
 pre {
-    margin: 0.5rem 0 0;
-    padding: 0.9rem 1rem;
-    overflow-x: auto;
-    border-radius: 10px;
+    margin: 0.75rem 0 0;
+    padding: 0.7rem 0.5rem 0.7rem 0.9rem;
+    border-radius: var(--radius);
     background: var(--code-background);
-    color: var(--code-text);
+    font-size: 0.93em;
     line-height: 1.5;
-}
-
-.step pre {
-    border: 1px solid var(--rule);
-}
-
-.step > .button {
-    margin-top: 1rem;
-}
-
-.step .kind + h3 {
-    margin-top: 0.6rem;
+    text-indent: 2ch hanging each-line;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* The command blocks, with the Copy button that assets/copy.js adds: the
-   button stands beside the text, which scrolls on its own, so a long command
-   never runs under it. */
+   button stands beside the text, or under it on a phone, never over it. */
 .command {
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
-    margin: 0.5rem 0 0;
-    border-radius: 10px;
+    margin: 0.75rem 0 0;
+    border-radius: var(--radius);
     background: var(--code-background);
 }
 
-.step .command {
-    border: 1px solid var(--rule);
-}
-
-.command pre,
-.step .command pre {
+.command pre {
     flex: 1;
     min-width: 0;
     margin: 0;
-    border: 0;
     background: none;
 }
 
+.card > pre,
+.card > .command {
+    align-self: stretch;
+}
+
+/* As wide as "Not copied" needs, so the command does not move on a click. */
 .copy {
     flex: none;
+    min-width: 4.9rem;
     margin: 0.45rem 0.45rem 0 0;
-    padding: 0.2rem 0.7rem;
+    padding: 0.2rem 0.5rem;
     border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--panel);
+    border-radius: 6px;
+    background: var(--background);
     color: var(--text-muted);
     font: inherit;
     font-size: 0.8rem;
-    font-weight: 600;
     cursor: pointer;
 }
 
 .copy:hover {
     color: var(--text);
-    border-color: var(--indigo);
-}
-
-.intro {
-    margin: 2rem 0 3rem;
-    padding: clamp(1.25rem, 5vw, 2.5rem);
-    border-radius: calc(var(--radius) * 1.5);
-    background: linear-gradient(135deg, var(--indigo-soft), var(--panel));
-}
-
-.toc {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-weight: 500;
-}
-
-.menu a[aria-current='page'] {
-    color: var(--text);
+    border-color: var(--text-muted);
 }
 
 kbd {
     padding: 0.05rem 0.4rem;
     border: 1px solid var(--rule);
-    border-radius: 6px;
+    border-radius: 5px;
     background: var(--panel);
     font-family: var(--font-mono);
     font-size: 0.85em;
 }
 
 footer {
-    padding: 2rem 1.25rem 3rem;
-    border-top: 1px solid var(--rule);
+    padding-bottom: 2rem;
     color: var(--text-muted);
     font-size: 0.95rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .button {
-        transition: transform 120ms ease;
+.closing {
+    margin: 0 0 3rem;
+}
+
+/* On a phone the Copy button stands under its command, which then has the
+   whole width. */
+@media (max-width: 35rem) {
+    .command {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .button:hover {
-        transform: translateY(-1px);
+    .copy {
+        align-self: flex-end;
+        margin: 0 0.45rem 0.45rem;
+    }
+}
+
+/* On a wide window the headings of the sections stand in the margin, and the
+   text keeps one line down the page. */
+@media (min-width: 56rem) {
+    .intro,
+    section:not(.wide),
+    .closing {
+        padding-left: calc(var(--margin-column) + var(--margin-gap));
+    }
+
+    .intro > img,
+    section:not(.wide) > h2 {
+        float: left;
+        width: var(--margin-column);
+        margin-left: calc(-1 * (var(--margin-column) + var(--margin-gap)));
+    }
+
+    .intro > img {
+        width: 144px;
+        margin-top: 0.4rem;
     }
 }
