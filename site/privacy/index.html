@@ -11,8 +11,15 @@
     <meta property="og:title" content="Daftar's privacy policy">
     <meta property="og:description" content="Your notes stay in your own Git repository, with no account, no telemetry and no analytics.">
     <meta property="og:image" content="https://elcuaderno.github.io/assets/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Daftar: your Markdown vault in Git, native on Linux, macOS and Android, beside a panda that writes in a notebook">
     <meta property="og:url" content="https://elcuaderno.github.io/privacy/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Daftar">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Privacy policy · Daftar</title>
+    <link rel="canonical" href="https://elcuaderno.github.io/privacy/">
     <link rel="icon" href="../favicon.png" type="image/png">
     <link rel="stylesheet" href="../assets/site.css">
   </head>
@@ -20,7 +27,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <nav class="top" aria-label="Main">
-        <a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="32" height="32">Daftar</a>
+        <a class="brand" href="../index.html"><img src="../assets/icon-64.webp" alt="" width="32" height="32">Daftar</a>
         <ul class="menu">
           <li><a href="../index.html#apps">Apps</a></li>
           <li><a href="../index.html#cli">Command line</a></li>
@@ -33,19 +40,19 @@
     <main id="main" class="wrap">
       <div class="intro">
         <h1>Privacy policy</h1>
-        <p class="lead">This policy covers every Daftar app (Android, Linux and macOS), <code>daftar-cli</code> and this website. Last changed on 9 December 2026.</p>
+        <p class="lead">This policy covers every Daftar app (Android, Linux and macOS), <code>daftar-cli</code> and this website. Last changed on 22 December 2026.</p>
       </div>
 
       <section aria-labelledby="short">
         <h2 id="short">In short</h2>
-        <p>Your notes go nowhere except to the Git repository and the services that you choose. There is no Daftar server and no account of ours. There is no telemetry, no analytics, no advertising and no crash reporting. We cannot see your notes.</p>
+        <p>Your notes go nowhere except to the Git repository and the services that you choose. Some features ask another site for something, and this page lists each of them. There is no Daftar server and no account of ours. There is no telemetry, no analytics, no advertising and no crash reporting. We cannot see your notes.</p>
       </section>
 
       <section aria-labelledby="vault">
         <h2 id="vault">Your vault</h2>
         <ul class="points">
           <li>Your notes live in your own Git repository, on a host that you choose. The apps read and write the copy on your device.</li>
-          <li>The Android app syncs through the GitHub API with an access token that you create, or over Git and SSH with a key that it makes on the phone. The token and the key stay on the phone, encrypted with a key from the Android Keystore, and go only to your Git host.</li>
+          <li>The Android app syncs through the GitHub API with an access token that you create, or over Git and SSH with a key that it makes on the phone. The token and the private key stay on the phone. The token is encrypted with a key from the Android Keystore and goes only to GitHub. The private key is a file that only the app can read, and it is never sent: you add its public half to your repository.</li>
           <li>The Linux and macOS apps run your own <code>git</code>, with your own configuration, credentials and SSH keys.</li>
         </ul>
       </section>
@@ -53,7 +60,7 @@
       <section aria-labelledby="phone">
         <h2 id="phone">On the phone</h2>
         <ul class="points">
-          <li><strong>Calendars:</strong> when you allow it, the Android app reads the phone's calendars to show your meetings, and writes events only to the calendars that you choose. These events stay with your calendar provider.</li>
+          <li><strong>Calendars:</strong> when you allow it, the Android app reads the phone's calendars to show your meetings, and writes events only to the calendars that you choose. These events stay with your calendar provider. When you choose a vault for week notes, the app also writes the meetings of the calendars that you chose (their times, titles, people and the start of their descriptions) into notes of that vault, and a sync sends them to your Git repository.</li>
           <li><strong>Reminders:</strong> notifications for your tasks are scheduled on the device. No server sends them.</li>
           <li><strong>Fingerprint:</strong> the app can ask for your fingerprint or face to open. Android checks it, and the app gets only a yes or no.</li>
         </ul>
@@ -61,7 +68,21 @@
 
       <section aria-labelledby="web">
         <h2 id="web">Pictures from the web</h2>
-        <p>A note can show a picture from another site. To show it, the app asks that site for it, and the site learns that the note was opened. A setting decides whether such pictures load at once or only when you tap them. A picture in your vault asks no one.</p>
+        <p>A note can show a picture from another site. To show it, the app asks that site for it, and the site learns that the note was opened. They load at once, unless you turn off <strong>Pictures from the web</strong> in the settings: then a picture loads only when you click or tap it. A picture in your vault asks no one.</p>
+      </section>
+
+      <section aria-labelledby="asked">
+        <h2 id="asked">When you ask for it</h2>
+        <p>These features send something to another site or program. Each one runs only when you start it or turn it on.</p>
+        <ul class="points">
+          <li><strong>Search by meaning</strong> (Linux, macOS and <code>daftar-cli</code>) needs a model, which is downloaded once from <a href="https://huggingface.co">Hugging Face</a>. The search then runs on your computer, and your notes and searches are not sent.</li>
+          <li><strong>Clip Web Page</strong> (Linux and <code>daftar-cli clip</code>) asks the site for the page at the address you give, and asks for the pictures in it from the sites that hold them.</li>
+          <li><strong><code>daftar-cli check --urls</code></strong> asks every web address in your notes, except those of your local network, whether it is still there. Each site sees a request from your computer. When you set a GitHub token for it, it asks GitHub about the repositories your notes link to. With <code>--archive</code>, it sends the addresses that are gone to the Wayback Machine at <a href="https://archive.org">archive.org</a>.</li>
+          <li><strong>Links, addresses and phone numbers</strong> open in another app when you click or tap them. A postal address in a note goes to OpenStreetMap in your browser on Linux, to Apple Maps on macOS, and to your maps app on Android.</li>
+          <li><strong>Translate</strong> (macOS) gives the selected text, or the note, to the translation panel of macOS. Apple's terms and your Mac's settings apply to it.</li>
+          <li><strong>AI agents:</strong> <code>daftar-cli mcp</code> gives the text of your notes to the agent that you connect to it. The agent can send that text to the company that runs its model, under that company's policy.</li>
+          <li><strong>WakaTime</strong> (Linux and macOS), off at first, sends the path of each note you read or save, the vault's name and the time to your WakaTime account, through the <code>wakatime-cli</code> that you install. It does not send the note's text.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="site">

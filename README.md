@@ -6,7 +6,7 @@ Daftar is a family of native apps for a Markdown vault in a Git repository, on L
 
 ## The pages
 
-`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings. `site/privacy/index.html` is the privacy policy of every app, which Google Play links to.
+`site/index.html` is the home page: what Daftar is, a card for each app, the command line and its MCP server, and a Download card for each platform. `site/start/index.html` is Getting started: open a vault in Git, Obsidian's syntax, sync, `daftar-cli check`, `fmt` and `lint`, the MCP server, and the settings. `site/privacy/index.html` is the privacy policy of every app, which Google Play links to. `site/404.html` is what GitHub Pages shows for an address with no page.
 
 ## How it is built
 
@@ -18,11 +18,12 @@ You need [just](https://just.systems/), Node.js and pnpm. [lychee](https://lyche
 
 ```bash
 just serve   # preview on http://localhost:8000
-just ci      # biome (CSS, JSON), html-validate and the link check
-just fmt     # format the CSS and JSON
+just ci      # biome (CSS, JSON, JavaScript), html-validate, the tests and the link check
+just test    # the tests alone
+just fmt     # format the CSS, JSON and JavaScript
 ```
 
-CI runs the same checks and lints the Markdown. Every push to `main` deploys `site/` to GitHub Pages, whose source in the repository's settings is **GitHub Actions**.
+CI runs the same checks and lints the Markdown and the workflows. Every push to `main` runs them, and when they pass deploys `site/` to GitHub Pages, whose source in the repository's settings is **GitHub Actions**.
 
 ## The family
 

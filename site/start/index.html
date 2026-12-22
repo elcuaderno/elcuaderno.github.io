@@ -11,8 +11,15 @@
     <meta property="og:title" content="Getting started with Daftar">
     <meta property="og:description" content="Open a Markdown vault in Git, sync it, check it with daftar-cli, and serve it to agents over MCP.">
     <meta property="og:image" content="https://elcuaderno.github.io/assets/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Daftar: your Markdown vault in Git, native on Linux, macOS and Android, beside a panda that writes in a notebook">
     <meta property="og:url" content="https://elcuaderno.github.io/start/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Daftar">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Getting started with Daftar</title>
+    <link rel="canonical" href="https://elcuaderno.github.io/start/">
     <link rel="icon" href="../favicon.png" type="image/png">
     <link rel="stylesheet" href="../assets/site.css">
     <script src="../assets/copy.js" defer></script>
@@ -21,7 +28,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap">
       <nav class="top" aria-label="Main">
-        <a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="32" height="32">Daftar</a>
+        <a class="brand" href="../index.html"><img src="../assets/icon-64.webp" alt="" width="32" height="32">Daftar</a>
         <ul class="menu">
           <li><a href="../index.html#apps">Apps</a></li>
           <li><a href="../index.html#cli">Command line</a></li>
@@ -118,8 +125,10 @@ daftar-cli lint</code></pre>
         <p><code>daftar-cli mcp</code> serves the vault to AI agents over the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Its tools search and read notes, list and query tasks, and read the history from Git. Other tools write as the apps do: they tick a task, capture a thought, or append to a note. Each write reads the file again and refuses when the line moved. <code>--read-only</code> leaves the writing tools out.</p>
         <p>To add it to Claude Code:</p>
         <pre><code>claude mcp add --scope user daftar -- daftar-cli mcp --vault ~/notes</code></pre>
-        <p>For agents on other computers, <code>mcp --http</code> serves the same tools over HTTP. Every request needs the bearer token in <code>$DAFTAR_MCP_TOKEN</code>, and an address that is not loopback does not start without one unless you give <code>--no-token</code>. The container image has <code>git</code> and <code>ssh</code>, pulls the vault while it serves, and serves <code>/vault</code> on port 8080:</p>
-        <pre><code>docker run -d -p 8080:8080 -e DAFTAR_MCP_TOKEN=… -v ./notes:/vault ghcr.io/elcuaderno/daftar-cli mcp --http 0.0.0.0:8080 --read-only --pull-every 300</code></pre>
+        <p>For agents on other computers, <code>mcp --http</code> serves the same tools over HTTP. Every request needs the bearer token in <code>$DAFTAR_MCP_TOKEN</code>, and an address that is not loopback does not start without one unless you give <code>--no-token</code>. The container image has <code>git</code> and <code>ssh</code>, pulls the vault while it serves, and serves <code>/vault</code> on port 8080. Replace <code>&lt;your-token&gt;</code> with a long random value, such as the output of <code>openssl rand -hex 32</code>:</p>
+        <pre><code>export DAFTAR_MCP_TOKEN=&lt;your-token&gt;
+docker run -d -p 127.0.0.1:8080:8080 -e DAFTAR_MCP_TOKEN -v ./notes:/vault ghcr.io/elcuaderno/daftar-cli mcp --http 0.0.0.0:8080 --read-only --pull-every 300</code></pre>
+        <p>The port is plain HTTP: the token and the notes cross the network unencrypted. The command therefore opens it to this computer alone. For agents on other computers, put a reverse proxy with TLS or a VPN in front of it.</p>
         <p>The <a href="https://github.com/elcuaderno/daftar-linux/blob/main/docs/specs/mcp-http.md">spec</a> has the details.</p>
       </section>
 

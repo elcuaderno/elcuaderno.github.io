@@ -10,12 +10,16 @@ default:
 install:
     pnpm install --frozen-lockfile
 
-# Lint the CSS and JSON (biome) and the HTML (html-validate)
-lint: install
+# Lint the CSS, JSON and JavaScript (biome) and the HTML (html-validate), and run the tests
+lint: install test
     pnpm exec biome ci --error-on-warnings .
     pnpm exec html-validate site
 
-# Format the CSS and JSON
+# Test the Copy buttons, the metadata, the 404 page and the weight of the pictures
+test:
+    node --test
+
+# Format the CSS, JSON and JavaScript
 fmt: install
     pnpm exec biome format --write .
 
