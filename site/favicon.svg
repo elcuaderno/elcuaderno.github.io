@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#252234">
+<title>Daftar</title>
+<defs><clipPath id="tile"><rect width="512" height="512" rx="120"/></clipPath></defs>
+<g clip-path="url(#tile)">
+<path fill="#6a66f0" d="M0 0H512V512H0Z"/>
+<g transform="translate(-65 -7) scale(1.23)">
+<path d="M56 380Q43 253 193 226L357 287Q443 309 446 408H63Z"/>
+<g transform="translate(255 184) rotate(15)">
+<ellipse cx="-122" cy="-86" rx="64" ry="56"/>
+<ellipse cx="122" cy="-86" rx="64" ry="56"/>
+<path fill="#fff8eb" d="M0-132C105-132 184-37 184 40S84 143 0 143-184 117-184 40-105-132 0-132"/>
+<g transform="scale(1 1)">
+<path d="M40 11C40-57 96-57 127-1S104 73 70 56Q40 43 40 11"/>
+<ellipse cx="96" cy="78" rx="18" ry="10" fill="#ffb99a"/>
+<path fill="none" stroke="#fff8eb" stroke-width="16" stroke-linecap="round" d="M62 20Q81-5 102 20"/>
+</g><g transform="scale(-1 1)">
+<path d="M40 11C40-57 96-57 127-1S104 73 70 56Q40 43 40 11"/>
+<ellipse cx="96" cy="78" rx="18" ry="10" fill="#ffb99a"/>
+<path fill="none" stroke="#fff8eb" stroke-width="16" stroke-linecap="round" d="M62 20Q81-5 102 20"/>
+</g>
+<path d="M-25 34C-25 17 25 17 25 34S0 58 0 58-25 51-25 34"/>
+<path fill="none" stroke="#252234" stroke-width="11" stroke-linecap="round" d="M0 51V68Q-24 88-42 68M0 68Q24 88 42 68"/>
+</g>
+<path d="M314 375C287 319 334 291 379 287Q427 288 391 334Q449 340 445 401Z"/>
+<path stroke="#252234" stroke-width="22" stroke-linejoin="round" fill="#252234" d="M110 378L81 454Q245 435 280 462Q307 435 464 454L430 378Z"/>
+<path fill="#e9b87d" d="M113 378L82 447Q241 428 280 455Q316 428 463 447L427 378Z"/>
+<path fill="#fff8eb" d="M113 370Q245 349 271 378Q297 350 427 370L460 438Q309 419 280 447Q244 419 85 438Z"/>
+<path fill="#e9b87d" d="M264 373Q271 376 271 378L278 372L287 448L280 454L273 448Z"/>
+<path fill="#ffcf62" stroke="#252234" stroke-width="9" stroke-linejoin="round" d="M94 284Q90 253 123 264L214 392L221 420L191 406Z"/>
+<path d="M191 406L214 392L221 420Z"/>
+<path d="M42 368C45 304 156 305 181 348S146 416 93 415Q38 415 42 368"/>
+</g></g></svg>
