@@ -34,6 +34,7 @@ CI runs the same checks and lints the Markdown and the workflows. Every push to 
 | [daftar-android](https://github.com/elcuaderno/daftar-android) | The Android app                                |
 | [homebrew-tap](https://github.com/elcuaderno/homebrew-tap)     | The Homebrew cask and formula                  |
 | [bocetos](https://github.com/elcuaderno/bocetos)               | Design proposals, each as a page and a PDF     |
+| [muestra](https://github.com/elcuaderno/muestra)               | A sample vault of invented notes               |
 | [.github](https://github.com/elcuaderno/.github)               | The profile, the community files and the brand |
 
 ## License
