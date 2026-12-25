@@ -42,7 +42,7 @@
     <main id="main" class="wrap">
       <div class="intro">
         <h1>Privacy policy</h1>
-        <p class="lead">This policy covers every Daftar app (Android, Linux and macOS), <code>daftar-cli</code> and this website. Last changed on 22 December 2026.</p>
+        <p class="lead">This policy covers every Daftar app (Android, Linux and macOS), <code>daftar-cli</code> and this website. Last changed on 25 December 2026.</p>
       </div>
 
       <section aria-labelledby="short">
@@ -54,7 +54,8 @@
         <h2 id="vault">Your vault</h2>
         <ul class="points">
           <li>Your notes live in your own Git repository, on a host that you choose. The apps read and write the copy on your device.</li>
-          <li>The Android app syncs through the GitHub API with an access token that you create, or over Git and SSH with a key that it makes on the phone. The token and the private key stay on the phone. The token is encrypted with a key from the Android Keystore and goes only to GitHub. The private key is a file that only the app can read, and it is never sent: you add its public half to your repository.</li>
+          <li>The Android app syncs through the GitHub API with an access token that you create, without one when the repository is public, or over Git and SSH with a key that it makes on the phone. The token and the private key stay on the phone. The token is encrypted with a key from the Android Keystore and goes only to GitHub. The private key is a file that only the app can read, and it is never sent: you add its public half to your repository.</li>
+          <li>The demo on the first screen of the Android app reads our public repository of sample notes from GitHub, and only when you choose it. GitHub sees a request from your phone, and we get nothing.</li>
           <li>The Linux and macOS apps run your own <code>git</code>, with your own configuration, credentials and SSH keys.</li>
         </ul>
       </section>
